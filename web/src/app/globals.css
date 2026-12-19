@@ -22,12 +22,36 @@ body {
   color: var(--ink);
   font-family: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 .font-num {
   font-family: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Mobile-friendly KaTeX scaling */
+.katex-display {
+  margin: 0.45em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+@media (max-width: 640px) {
+  .katex-display {
+    font-size: 0.82em;
+  }
+}
+
+/* Hide scrollbars on horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 input[type="range"].clean-range {
@@ -43,8 +67,8 @@ input[type="range"].clean-range {
 input[type="range"].clean-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #161614;
   border: 2px solid #ffffff;
@@ -53,13 +77,20 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   transition: transform 0.12s ease;
 }
 
+@media (min-width: 640px) {
+  input[type="range"].clean-range::-webkit-slider-thumb {
+    width: 15px;
+    height: 15px;
+  }
+}
+
 input[type="range"].clean-range::-webkit-slider-thumb:hover {
   transform: scale(1.12);
 }
 
 input[type="range"].clean-range::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #161614;
   border: 2px solid #ffffff;

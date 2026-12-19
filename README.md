@@ -22,7 +22,7 @@ wb_reviews.csv (27 248 отз.)
        └─▶ web/public/data/wb_insights.json (101 KB)
             └─▶ Next.js 15 (TypeScript, Tailwind CSS, Recharts, output: 'export')
                  ├─▶ Caddy 2 (multi-stage Docker)
-                 └─▶ GitHub Pages (статика, 0 ₽, мгновенный старт)
+                 └─▶ GitHub Pages (статический экспорт)
 ```
 
 ## Быстрый запуск
