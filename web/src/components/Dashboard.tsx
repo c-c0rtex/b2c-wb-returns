@@ -18,6 +18,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import type { WbInsightsData, SkuEntry } from "@/types/insights";
+import MathBlock from "@/components/MathBlock";
 
 interface Props {
   data: WbInsightsData;
@@ -185,7 +186,7 @@ export default function Dashboard({ data }: Props) {
               </span>
               <span>·</span>
               <span className="font-num normal-case tracking-normal text-[#55544f]">
-                {data.overview.date_min} — {data.overview.date_max}
+                {data.overview.date_min} .. {data.overview.date_max}
               </span>
             </div>
 
@@ -257,19 +258,18 @@ export default function Dashboard({ data }: Props) {
                 Разные категории ломаются по-разному
               </h2>
               <p className="mt-1 text-sm text-[#55544f]">
-                Доля упоминаний дефекта среди 1–3★ отзывов (%). Выберите любую строку или ячейку —
-                ниже откроются реальные отзывы и обновится расчёт экономики.
+                Доля упоминаний дефекта среди 1–3★ отзывов (%). Выберите любую строку или ячейку, чтобы открыть реальные отзывы и обновить расчёт экономики.
               </p>
             </div>
-            <div className="flex items-center gap-3 text-[11px] text-[#7f7d75]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-stone-200" /> 10–16%
+            <div className="flex shrink-0 items-center gap-4 whitespace-nowrap text-xs text-[#7f7d75]">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-sm bg-stone-200" /> 10–16%
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-amber-200" /> 17–23%
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-sm bg-amber-200" /> 17–23%
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-rose-200" /> ≥24%
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-sm bg-rose-200" /> ≥24%
               </span>
             </div>
           </div>
@@ -387,7 +387,7 @@ export default function Dashboard({ data }: Props) {
                     {activeCat.hidden_size_pos_pct}%)
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-[#78350f]">
-                    Покупатель ставит 4–5★, поэтому в обычной аналитике карточка зелёная — но в
+                    Покупатель ставит 4–5★, поэтому в обычной аналитике карточка зелёная, но в
                     тексте пишет про маломерность и перезаказ другого размера (прямой убыток на
                     обратной логистике):
                   </p>
@@ -802,7 +802,7 @@ export default function Dashboard({ data }: Props) {
                     <div className="mt-4 rounded-lg border border-emerald-200 bg-[#ecfdf5] p-3.5 text-xs leading-relaxed text-[#065f46]">
                       <CheckCircle2 className="mr-1.5 inline h-4 w-4 align-text-bottom text-[#047857]" />
                       <strong>Подтверждённый риск:</strong> нижняя 95%-я граница Wilson ≥{" "}
-                      {selectedSku.wilson_lb_pct}%, Empirical Bayes оценка — {selectedSku.eb_neg_pct}%
+                      {selectedSku.wilson_lb_pct}%, Empirical Bayes оценка: {selectedSku.eb_neg_pct}%
                       (при среднем по выборке {data.meta.prior_neg_rate_pct}%). Карточку нужно
                       разбирать в первую очередь.
                     </div>
@@ -843,30 +843,24 @@ export default function Dashboard({ data }: Props) {
             <div className="rounded-xl border border-[#e5e3dc] bg-white p-6 space-y-4">
               <h3 className="text-sm font-semibold text-[#161614]">Используемые модели</h3>
               <div className="space-y-3 text-xs">
-                <div className="rounded-lg bg-[#f7f6f2] p-3.5">
+                <div className="rounded-lg bg-[#f7f6f2] px-4 py-3">
                   <div className="text-[11px] font-medium text-[#55544f]">
                     Эффективная логистика WB на 1 выкупленный товар
                   </div>
-                  <div className="mt-1 font-num text-xs font-semibold text-[#161614]">
-                    L_eff = (L_fwd + (1 − b) · L_rev) / b
-                  </div>
+                  <MathBlock tex={String.raw`L_{\text{eff}} = \frac{L_{\text{fwd}} + (1 - b)\,L_{\text{rev}}}{b}`} />
                 </div>
-                <div className="rounded-lg bg-[#f7f6f2] p-3.5">
+                <div className="rounded-lg bg-[#f7f6f2] px-4 py-3">
                   <div className="text-[11px] font-medium text-[#55544f]">
                     Empirical Bayes Shrinkage (m = {data.meta.eb_prior_strength}, p₀ ={" "}
                     {data.meta.prior_neg_rate_pct}%)
                   </div>
-                  <div className="mt-1 font-num text-xs font-semibold text-[#161614]">
-                    p_EB = (k + m · p₀) / (n + m)
-                  </div>
+                  <MathBlock tex={String.raw`p_{\text{EB}} = \frac{k + m\,p_0}{n + m}`} />
                 </div>
-                <div className="rounded-lg bg-[#f7f6f2] p-3.5">
+                <div className="rounded-lg bg-[#f7f6f2] px-4 py-3">
                   <div className="text-[11px] font-medium text-[#55544f]">
                     Нижняя 95%-я граница Wilson (z = 1.96)
                   </div>
-                  <div className="mt-1 font-num text-xs font-semibold text-[#161614]">
-                    LB = (p̂ + z²/2n − z · √((p̂(1−p̂) + z²/4n)/n)) / (1 + z²/n)
-                  </div>
+                  <MathBlock tex={String.raw`\mathrm{LB} = \frac{\hat{p} + \dfrac{z^2}{2n} - z\sqrt{\dfrac{\hat{p}(1-\hat{p})}{n} + \dfrac{z^2}{4n^2}}}{1 + \dfrac{z^2}{n}}`} />
                 </div>
               </div>
             </div>
