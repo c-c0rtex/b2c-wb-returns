@@ -1,0 +1,6 @@
+:80 {
+    root * /srv/web
+    encode gzip zstd
+    try_files {path} {path}.html /index.html
+    file_server
+}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+web/.next/
+web/out/
+.env
+.env.local
+data/*.csv
+data/*.zip
